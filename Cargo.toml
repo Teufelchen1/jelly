@@ -10,7 +10,7 @@ license = "MIT OR Apache-2.0"
 name = "Jelly"
 readme = "README.md"
 repository = "https://github.com/teufelchen1/jelly"
-rust-version = "1.89"
+rust-version = "1.90"
 version = "0.2.3"
 
 [workspace]
@@ -44,6 +44,7 @@ rand = { version = "0.9", default-features = false, features = ["thread_rng"] }
 minicbor = { version = "2", features = ["derive", "std"] }
 # This disables the libudev-sys dependencies, making auto enumeration unavailable
 serialport = { version = "4.10", default-features = false }
+senml = { path = "../senml" }
 slipmux = "0.3.2"
 terminal-colorsaurus = { version = "1.0.3", default-features = false }
 tun-rs = { version = "2.7.7", features = ["interruptible"] }
