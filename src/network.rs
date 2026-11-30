@@ -189,7 +189,7 @@ fn read_thread(
                     if err.kind() == Interrupted {
                         if interruptor.is_trigger() {
                             interruptor.reset().unwrap();
-                            if let Ok(packet) = packet_receiver.try_recv() {
+                            while let Ok(packet) = packet_receiver.try_recv() {
                                 tun_dev.send(&packet).unwrap();
                             }
                         }
