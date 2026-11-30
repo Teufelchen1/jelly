@@ -7,6 +7,12 @@ and this project largely adheres to [Semantic Versioning](https://semver.org/spe
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-11-30
+
+### Fixed
+
+- Networking: Packets no longer get stuck in a queue in high traffic situations
+
 ## [0.2.2] - 2026-11-28
 
 ### Changed
