@@ -172,7 +172,7 @@ fn read_loop(read_port: &mut impl Read, sender: &Sender<Event>) {
         for slipframe in &handler.results {
             if slipframe.is_err() {
                 sender
-                    .send(Event::Diagnostic(format!(
+                    .send(Event::Error(format!(
                         "Received ({:?}): {:?}\n",
                         slipframe,
                         &buffer[..bytes_read]

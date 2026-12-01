@@ -86,6 +86,7 @@ impl UiState {
                 .divider(" "),
             title_area[0],
         );
+
         frame.render_widget(
             Block::new()
                 .borders(Borders::TOP)
@@ -435,6 +436,44 @@ impl UiState {
         }
     }
 
+    fn render_error_log(&mut self, frame: &mut Frame, area: Rect, error_log: &Log<String>) {
+        let outer_block = Block::bordered()
+            .border_style(self.border_style())
+            .title(vec![Span::from("Text Messages")])
+            .title_alignment(Alignment::Left)
+            .title_style(self.title_style());
+
+        let viewport_height = outer_block.inner(area).height as usize;
+        let content_width = outer_block.inner(area).width;
+
+        let (_, paragraph) = error_log.paragraph();
+        let messages_height = paragraph.line_count(content_width);
+
+        let max_scroll_offset = messages_height.saturating_sub(viewport_height);
+        self.diagnostic_scroll.last_max_position = max_scroll_offset;
+
+        if self.diagnostic_scroll.follow {
+            self.diagnostic_scroll.position = max_scroll_offset;
+        }
+        let scroll_offset = self.diagnostic_scroll.position;
+
+        let paragraph = paragraph.scroll((scroll_offset.try_into().unwrap_or(u16::MAX), 0));
+
+        let block = paragraph.block(outer_block);
+
+        frame.render_widget(block, area);
+
+        // More content than fits on the screen? Show scrollbar
+        if messages_height > viewport_height {
+            Self::render_scrollbar(
+                frame,
+                area,
+                max_scroll_offset - scroll_offset,
+                max_scroll_offset,
+            );
+        }
+    }
+
     fn render_configuration_overview(&self, frame: &mut Frame, area: Rect) {
         let left_block_down = Block::bordered()
             .border_style(self.border_style())
@@ -506,9 +545,10 @@ impl UiState {
             &Log<String>,
             &Log<String>,
             &Log<PacketDirection>,
+            &Log<String>,
         ),
     ) {
-        let (configuration_log, diagnostic_log, overall_log, net_log) = logs;
+        let (configuration_log, diagnostic_log, overall_log, net_log, error_log) = logs;
 
         let main_layout = Layout::new(
             Direction::Vertical,
@@ -588,6 +628,18 @@ impl UiState {
                 let chunk_lower = chunks[1];
 
                 self.render_network(frame, chunk_upper, net_log);
+                self.render_user_input(frame, chunk_lower, user_input_manager, command_library);
+            }
+            super::SelectedTab::ErrorLog => {
+                let chunks = Layout::default()
+                    .direction(Direction::Vertical)
+                    .constraints([Constraint::Fill(1), Constraint::Length(input_min_size)].as_ref())
+                    .split(main_area);
+
+                let chunk_upper = chunks[0];
+                let chunk_lower = chunks[1];
+
+                self.render_error_log(frame, chunk_upper, error_log);
                 self.render_user_input(frame, chunk_lower, user_input_manager, command_library);
             }
             super::SelectedTab::Help => {

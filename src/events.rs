@@ -6,6 +6,7 @@ use crate::command::InternalCommand;
 #[derive(Debug)]
 pub enum Event {
     AppCommand(InternalCommand),
+    Error(String),
     Diagnostic(String),
     Configuration(Vec<u8>),
     NetworkConnect(String),

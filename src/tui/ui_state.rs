@@ -19,6 +19,7 @@ pub enum SelectedTab {
     Commands,
     Net,
     Help,
+    ErrorLog,
 }
 
 pub struct UiState {
@@ -29,6 +30,7 @@ pub struct UiState {
     pub configuration_scroll: ScrollState,
     pub command_scroll: ScrollState,
     pub net_scroll: ScrollState,
+    pub error_scroll: ScrollState,
     pub help_scroll: ScrollState,
     pub current_tab: SelectedTab,
     pub command_help_list: String,
@@ -51,6 +53,7 @@ impl UiState {
             configuration_scroll: ScrollState::new(),
             command_scroll: ScrollState::new(),
             net_scroll: ScrollState::new(),
+            error_scroll: ScrollState::new(),
             help_scroll: ScrollState::new(),
 
             command_help_list: String::new(),
@@ -172,7 +175,8 @@ impl UiState {
         }
     }
 
-    pub const fn scroll_down(&mut self) -> bool {
+    // Returns True if a state change ocurred (which means we need to re-render)
+    const fn scroll_down(&mut self) -> bool {
         match self.current_tab {
             SelectedTab::Overview => {
                 let a = self.overview_scroll.scroll_down();
@@ -183,11 +187,13 @@ impl UiState {
             SelectedTab::Configuration => self.configuration_scroll.scroll_down(),
             SelectedTab::Commands => self.command_scroll.scroll_down(),
             SelectedTab::Net => self.net_scroll.scroll_down(),
+            SelectedTab::ErrorLog => self.error_scroll.scroll_down(),
             SelectedTab::Help => self.help_scroll.scroll_down(),
         }
     }
 
-    pub const fn scroll_up(&mut self) -> bool {
+    // Returns True if a state change ocurred (which means we need to re-render)
+    const fn scroll_up(&mut self) -> bool {
         match self.current_tab {
             SelectedTab::Overview => {
                 let a = self.overview_scroll.scroll_up();
@@ -198,6 +204,7 @@ impl UiState {
             SelectedTab::Configuration => self.configuration_scroll.scroll_up(),
             SelectedTab::Commands => self.command_scroll.scroll_up(),
             SelectedTab::Net => self.net_scroll.scroll_up(),
+            SelectedTab::ErrorLog => self.error_scroll.scroll_up(),
             SelectedTab::Help => self.help_scroll.scroll_up(),
         }
     }
@@ -222,14 +229,19 @@ impl UiState {
         self.current_tab = SelectedTab::Commands;
     }
 
-    pub const fn select_help_view(&mut self) {
-        self.dirty |= !matches!(self.current_tab, SelectedTab::Help);
-        self.current_tab = SelectedTab::Help;
-    }
-
     pub const fn select_net_view(&mut self) {
         self.dirty |= !matches!(self.current_tab, SelectedTab::Net);
         self.current_tab = SelectedTab::Net;
+    }
+
+    pub const fn select_error_view(&mut self) {
+        self.dirty |= !matches!(self.current_tab, SelectedTab::ErrorLog);
+        self.current_tab = SelectedTab::ErrorLog;
+    }
+
+    pub const fn select_help_view(&mut self) {
+        self.dirty |= !matches!(self.current_tab, SelectedTab::Help);
+        self.current_tab = SelectedTab::Help;
     }
 
     pub const fn get_dirty_from_tab(&mut self, _tab: SelectedTab) {

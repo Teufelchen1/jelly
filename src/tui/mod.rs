@@ -288,6 +288,9 @@ pub fn process_next_event(
     network_event_sender: Option<&Sender<Event>>,
 ) -> ProcessEventResult {
     match event {
+        Event::Error(err) => {
+            app.on_error(err);
+        }
         Event::AppCommand(cmd) => {
             use crate::command::InternalCommand;
             match cmd {

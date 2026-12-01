@@ -28,6 +28,7 @@ pub struct App {
     configuration_packets: Vec<Packet>,
     diagnostic_log: Log<String>,
     packet_log: Log<PacketDirection>,
+    error_log: Log<String>,
     user_input_manager: UserInputManager,
     command_library: CommandLibrary,
     /// URI path that was discovered for a `rel=impl-info` resource.
@@ -49,6 +50,7 @@ impl App {
             configuration_packets: vec![],
             diagnostic_log: Log::new(),
             packet_log: Log::new(),
+            error_log: Log::new(),
 
             user_input_manager: UserInputManager::new(),
             command_library: CommandLibrary::default(),
@@ -151,6 +153,7 @@ impl App {
             &self.diagnostic_log,
             &self.overall_log,
             &self.packet_log,
+            &self.error_log,
         );
         ui_state.draw(
             frame,

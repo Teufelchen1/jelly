@@ -239,6 +239,10 @@ impl App {
         self.overall_log.append_message(msg);
     }
 
+    pub fn on_error(&mut self, err: String) {
+        self.error_log.append_message(&err);
+    }
+
     // Packet from the node to the host
     pub fn on_packet(&mut self, packet: &[u8]) {
         self.packet_log.add_to_host(packet);
@@ -386,35 +390,21 @@ impl App {
                     ui_state.get_dirty();
                 }
             }
-            KeyCode::F(1) => {
+            KeyCode::F(num) => {
                 if let Some(ui_state) = ui_state {
-                    ui_state.select_overview_view();
-                }
-            }
-            KeyCode::F(2) => {
-                if let Some(ui_state) = ui_state {
-                    ui_state.select_diagnostic_view();
-                }
-            }
-            KeyCode::F(3) => {
-                if let Some(ui_state) = ui_state {
-                    ui_state.select_configuration_view();
-                }
-            }
-            KeyCode::F(4) => {
-                if let Some(ui_state) = ui_state {
-                    ui_state.select_commands_view();
-                }
-            }
-            KeyCode::F(5) => {
-                if let Some(ui_state) = ui_state {
-                    ui_state.select_net_view();
-                }
-            }
-            KeyCode::F(12) => {
-                if let Some(ui_state) = ui_state {
-                    ui_state.select_help_view();
-                    self.populate_command_help_list(ui_state);
+                    match num {
+                        1 => ui_state.select_overview_view(),
+                        2 => ui_state.select_diagnostic_view(),
+                        3 => ui_state.select_configuration_view(),
+                        4 => ui_state.select_commands_view(),
+                        5 => ui_state.select_net_view(),
+                        11 => ui_state.select_error_view(),
+                        12 => {
+                            ui_state.select_help_view();
+                            self.populate_command_help_list(ui_state);
+                        }
+                        _ => (),
+                    }
                 }
             }
             KeyCode::Esc => {
