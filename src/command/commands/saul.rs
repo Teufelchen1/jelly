@@ -49,9 +49,10 @@ struct Saul {
 pub fn cmd() -> Command {
     Command {
         cmd: "Saul".to_owned(),
-        description: "Saul over coap".to_owned(),
+        description: "SenML over coap".to_owned(),
         parse: |s, a| parse(s, a),
-        required_endpoints: vec!["/jelly/Saul".to_owned()],
+        required_endpoints: vec!["/jelly/saul".to_owned()],
+        state: None
     }
 }
 
@@ -130,7 +131,8 @@ impl CommandHandler for Saul {
             Some(SaulOperation::Read { sensor_ids: _ }) => {
                 match senml::pack::Pack::from_cbor(&self.payload) {
                     Ok(parsed) => {
-                        for record in parsed {
+                        let normalized = parsed.normalize();
+                        for record in normalized {
                             let _ = writeln!(out, "{record}");
                         }
                     }
