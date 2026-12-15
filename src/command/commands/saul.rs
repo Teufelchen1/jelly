@@ -132,7 +132,7 @@ impl CommandHandler for Saul {
                 match senml::pack::Pack::from_cbor(&self.payload) {
                     Ok(parsed) => {
                         let normalized = parsed.normalize();
-                        for record in normalized {
+                        for record in normalized.into_iter() {
                             let _ = writeln!(out, "{record}");
                         }
                     }
