@@ -9,6 +9,7 @@ mod coap_edit;
 mod coap_get_template;
 mod multi_endpoints_sample;
 mod wkc;
+mod saul;
 
 mod force_cmds_available;
 mod help;
@@ -23,6 +24,7 @@ pub fn all_commands() -> Vec<Command> {
     vec![
         multi_endpoints_sample::cmd(),
         wkc::cmd(),
+        saul::cmd(),
         Command::new_text_type("help", "Prints all available commands"),
         Command::new_coap_get("/.well-known/core", "Query the wkc"),
         help::cmd(),
