@@ -52,7 +52,7 @@ pub fn cmd() -> Command {
         description: "SenML over coap".to_owned(),
         parse: |s, a| parse(s, a),
         required_endpoints: vec!["/jelly/saul".to_owned()],
-        state: None
+        state: None,
     }
 }
 
@@ -102,7 +102,11 @@ impl CommandHandler for Saul {
                     .unwrap()
                     .u8(*id)
                     .unwrap()
+                    .array(1)
+                    .unwrap()
                     .u8(*data)
+                    .unwrap()
+                    .end()
                     .unwrap()
                     .end()
                     .unwrap();
@@ -121,34 +125,49 @@ impl CommandHandler for Saul {
     }
 
     fn handle(&mut self, response: &Packet) -> Option<CoapRequest<String>> {
+        use coap_lite::{MessageClass, ResponseType};
         self.payload.clone_from(&response.payload);
         let mut out = String::new();
-
         match self.cli.operation {
             None | Some(SaulOperation::List) => {
-                out = decode_sensor_list_into_string(&self.payload);
+                if response.header.code == MessageClass::Response(ResponseType::Content) {
+                    out = decode_sensor_list_into_string(&self.payload);
+                } else {
+                    let _ = writeln!(
+                        out,
+                        "Could not fetch the list of sensors and actuators: {:?}\n",
+                        response.header.code
+                    );
+                }
             }
             Some(SaulOperation::Read { sensor_ids: _ }) => {
-                match senml::pack::Pack::from_cbor(&self.payload) {
-                    Ok(parsed) => {
-                        let normalized = parsed.normalize();
-                        for record in normalized.into_iter() {
-                            let _ = writeln!(out, "{record}");
+                if response.header.code == MessageClass::Response(ResponseType::Content) {
+                    match senml::pack::Pack::from_cbor(&self.payload) {
+                        Ok(parsed) => {
+                            let normalized = parsed.normalize();
+                            for record in normalized.into_iter() {
+                                let _ = writeln!(out, "{record}");
+                            }
+                        }
+                        Err(e) => {
+                            let _ = writeln!(out, "Failed to parse the SenML payload:\n{e:?}");
                         }
                     }
-                    Err(e) => {
-                        let _ = writeln!(out, "Koens SenML Says:\n{e:?}");
-                    }
+                } else {
+                    let _ = writeln!(
+                        out,
+                        "Could not fetch the measurement: {:?}\n",
+                        response.header.code
+                    );
                 }
             }
             Some(SaulOperation::Write { id: _, data: _ }) => {
-                match senml::record::RawRecord::from_cbor(&self.payload) {
-                    Ok(parsed) => {
-                        let _ = writeln!(out, "Koens SenML Says:\n{parsed:?}");
-                    }
-                    Err(e) => {
-                        let _ = writeln!(out, "Koens SenML Says:\n{e:?}");
-                    }
+                if response.header.code != MessageClass::Response(ResponseType::Changed) {
+                    let _ = writeln!(
+                        out,
+                        "Could not set the actuator: {:?}\n",
+                        response.header.code
+                    );
                 }
             }
         }
