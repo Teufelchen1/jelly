@@ -274,7 +274,7 @@ impl UiState {
             InputType::RawCommand(_) => "User Input: Raw diagnostic command",
             InputType::Command(cmd_str, _, _) => {
                 if let Some(cmd) = command_library.find_by_cmd(&cmd_str) {
-                    &format!("User Input: {cmd_str}: {:}", &cmd.description)
+                    &format!("User Input: {cmd_str}: {}", cmd.description)
                 } else {
                     &format!("User Input: {cmd_str}")
                 }

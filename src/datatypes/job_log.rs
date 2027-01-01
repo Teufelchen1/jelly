@@ -84,10 +84,10 @@ impl Job {
                 match File::create(file) {
                     Ok(mut f) => {
                         f.write_all(&bin_data).unwrap();
-                        let _ = write!(buffer, "{}", &format!("(binary saved to: {file})\n"));
+                        let _ = writeln!(buffer, "(binary saved to: {file})");
                     }
                     Err(e) => {
-                        let _ = write!(buffer, "{}", &format!("(unable to write to {file}: {e}"));
+                        let _ = write!(buffer, "(unable to write to {file}: {e}");
                     }
                 }
             }
@@ -96,10 +96,10 @@ impl Job {
                 match File::create(file) {
                     Ok(mut f) => {
                         f.write_all(buffer.as_bytes()).unwrap();
-                        let _ = write!(buffer, "{}", &format!("(saved to: {file})\n"));
+                        let _ = writeln!(buffer, "(saved to: {file})");
                     }
                     Err(e) => {
-                        let _ = write!(buffer, "{}", &format!("(unable to write to {file}: {e}"));
+                        let _ = write!(buffer, "(unable to write to {file}: {e}");
                     }
                 }
             }
