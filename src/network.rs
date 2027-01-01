@@ -152,7 +152,7 @@ fn write_thread(
         match event {
             Event::Packet(packet) => {
                 let _: std::io::Result<()> = interruptor.trigger();
-                packet_sender.send(packet.clone()).unwrap();
+                packet_sender.send(packet).unwrap();
             }
             _ => {
                 println!("Something went wrong");
