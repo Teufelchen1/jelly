@@ -27,7 +27,7 @@ impl SystemTime {
         Self
     }
 
-    #[allow(clippy::unused_self)]
+    #[expect(clippy::unused_self)]
     pub fn into(self) -> chrono::prelude::DateTime<chrono::prelude::Utc> {
         chrono::prelude::DateTime::from_timestamp_nanos(0)
     }

@@ -108,7 +108,7 @@ fn create_terminal_thread(sender: Sender<Event>) -> JoinHandle<()> {
 
 /// For the duration of a closure, makes the TUI not touch the terminal (e.g. while another
 /// component spawns an editor or a game of pacman).
-#[allow(
+#[expect(
     clippy::significant_drop_tightening,
     reason = "see inner comment on mutex staying locked"
 )]

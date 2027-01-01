@@ -210,8 +210,8 @@ impl ScrollState {
 /// only be known after a full rendering. This means that you will have to render *every* element
 /// in the list at least once, to figure out which element to show.
 /// The `height_log` caches the height after rendering and can then be used for the next rendering.
-#[allow(clippy::result_unit_err)]
 #[expect(clippy::cast_possible_truncation)]
+#[expect(clippy::result_unit_err)]
 pub fn try_render_scroll_state<'a, Element, ElementWidget, F>(
     frame: &mut Frame,
     draw_area: Rect,
