@@ -20,6 +20,7 @@ pedantic = { level = "warn", priority = -1 }
 nursery = { level = "warn", priority = -1 }
 allow_attributes = "warn"
 let_underscore_untyped = "warn"
+redundant_type_annotations = "warn"
 str_to_string = "warn"
 
 missing_errors_doc = "allow"
