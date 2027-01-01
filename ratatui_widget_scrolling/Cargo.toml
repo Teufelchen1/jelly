@@ -3,7 +3,6 @@ authors = ["Bennet Hattesen <bennet.hattesen@haw-hamburg.de>"]
 categories = ["command-line-interface"]
 description = "Flexible log rendering widget for ratatui that can scroll other widgets"
 edition = "2024"
-homepage = "https://github.com/Teufelchen1/jelly/tree/main/widget_scrolling"
 keywords = ["tui", "terminal", "log", "widget"]
 
 license = "MIT OR Apache-2.0"

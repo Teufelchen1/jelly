@@ -3,7 +3,6 @@ authors = ["Bennet Hattesen <bennet.hattesen@haw-hamburg.de>"]
 categories = ["command-line-utilities"]
 description = "A tool to interact with a shell via Slipmux"
 edition = "2024"
-homepage = "https://github.com/teufelchen1/jelly"
 keywords = ["slip", "serial", "coap", "shell"]
 
 license = "MIT OR Apache-2.0"
