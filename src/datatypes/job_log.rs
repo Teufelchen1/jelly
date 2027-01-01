@@ -72,7 +72,7 @@ impl Job {
         self.finished = true;
     }
 
-    fn handle_display(&mut self) -> std::string::String {
+    fn handle_display(&mut self) -> String {
         let mut buffer = String::new();
         match self.file {
             SaveToFile::No => {
