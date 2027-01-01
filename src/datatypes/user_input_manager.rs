@@ -176,7 +176,7 @@ mod tests {
     fn can_move_cursor_left_right_remove() {
         let mut manager = UserInputManager::new();
         manager.insert_string("Hello World!");
-        assert!(manager.cursor_position == "Hello World!".len());
+        assert_eq!(manager.cursor_position, "Hello World!".len());
 
         for _ in 0..7 {
             manager.move_cursor_left();
