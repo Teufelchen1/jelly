@@ -14,5 +14,5 @@ rust-version = "1.89"
 version = "0.1.0"
 
 [dependencies]
-ratatui-core = { version = "0.1.0", default-features = false, features = ["layout-cache"] }
+ratatui-core = { version = "0.1.0", default-features = false }
 ratatui-widgets =  { version = "0.3.0", default-features = false }
