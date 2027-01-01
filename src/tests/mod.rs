@@ -27,7 +27,7 @@ impl SystemTime {
         Self
     }
 
-    #[allow(clippy::unused_self)]
+    #[expect(clippy::unused_self)]
     pub fn into(self) -> chrono::prelude::DateTime<chrono::prelude::Utc> {
         chrono::prelude::DateTime::from_timestamp_nanos(0)
     }
@@ -85,7 +85,6 @@ impl AppTest {
                     &self.slipmux_event_sender,
                     None,
                 ) {
-                    ProcessEventResult::NothingToDo => panic!(),
                     ProcessEventResult::Ok => {
                         if self.ui_state.is_dirty() {
                             self.terminal
@@ -94,7 +93,7 @@ impl AppTest {
                             self.ui_state.wash();
                         }
                     }
-                    ProcessEventResult::Terminate => panic!(),
+                    ProcessEventResult::NothingToDo | ProcessEventResult::Terminate => panic!(),
                 }
             }
         }

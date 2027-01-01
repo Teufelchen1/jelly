@@ -11,6 +11,7 @@ pub type PartialTopItem = Option<(IndexInHeightLog, Rect)>;
 pub type FullItems = Option<(std::ops::Range<IndexInHeightLog>, Rect)>;
 pub type PartialBottomItem = Option<(IndexInHeightLog, Rect)>;
 
+#[must_use = "state is only useful when used"]
 pub struct ScrollState {
     pub last_max_position: usize,
     pub position: usize,
@@ -209,7 +210,8 @@ impl ScrollState {
 /// only be known after a full rendering. This means that you will have to render *every* element
 /// in the list at least once, to figure out which element to show.
 /// The `height_log` caches the height after rendering and can then be used for the next rendering.
-#[allow(clippy::result_unit_err)]
+#[expect(clippy::cast_possible_truncation)]
+#[expect(clippy::result_unit_err)]
 pub fn try_render_scroll_state<'a, Element, ElementWidget, F>(
     frame: &mut Frame,
     draw_area: Rect,
@@ -335,7 +337,8 @@ where
 ///
 /// Given an array of your items height (`height_log`), a scroll offset (`scroll_offset`) and
 /// the area (`area`) where the items will (later) be rendered into, returns which items will
-/// be shown and where they need to be rendered.  
+/// be shown and where they need to be rendered.
+#[must_use]
 pub fn get_areas_to_render_from_scroll_position(
     area: Rect,
     mut scroll_offset: usize,

@@ -3,7 +3,6 @@ authors = ["Bennet Hattesen <bennet.hattesen@haw-hamburg.de>"]
 categories = ["command-line-interface"]
 description = "Flexible log rendering widget for ratatui that can scroll other widgets"
 edition = "2024"
-homepage = "https://github.com/Teufelchen1/jelly/tree/main/widget_scrolling"
 keywords = ["tui", "terminal", "log", "widget"]
 
 license = "MIT OR Apache-2.0"
@@ -12,6 +11,21 @@ readme = "README.md"
 repository = "https://github.com/Teufelchen1/jelly/tree/main/widget_scrolling"
 rust-version = "1.89"
 version = "0.1.0"
+
+[lints.rust]
+unsafe_code = "forbid"
+unused_qualifications = "warn"
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+allow_attributes = "warn"
+let_underscore_untyped = "warn"
+redundant_type_annotations = "warn"
+str_to_string = "warn"
+
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+option_if_let_else = "allow"
 
 [dependencies]
 ratatui-core = { version = "0.1.0", default-features = false, features = ["layout-cache"] }

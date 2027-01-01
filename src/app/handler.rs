@@ -258,7 +258,7 @@ impl App {
             Ok(CommandType::CoAP(mut handler)) => {
                 let mut request = handler.init();
                 self.send_configuration_request(&mut request.message);
-                let hash_index: u64 = token_to_u64(request.message.get_token());
+                let hash_index = token_to_u64(request.message.get_token());
                 self.configuration_log.add_new(Request::new(request));
                 let job_id = self
                     .job_log

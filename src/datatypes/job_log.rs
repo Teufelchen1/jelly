@@ -72,7 +72,7 @@ impl Job {
         self.finished = true;
     }
 
-    fn handle_display(&mut self) -> std::string::String {
+    fn handle_display(&mut self) -> String {
         let mut buffer = String::new();
         match self.file {
             SaveToFile::No => {
@@ -84,10 +84,10 @@ impl Job {
                 match File::create(file) {
                     Ok(mut f) => {
                         f.write_all(&bin_data).unwrap();
-                        let _ = write!(buffer, "{}", &format!("(binary saved to: {file})\n"));
+                        let _ = writeln!(buffer, "(binary saved to: {file})");
                     }
                     Err(e) => {
-                        let _ = write!(buffer, "{}", &format!("(unable to write to {file}: {e}"));
+                        let _ = write!(buffer, "(unable to write to {file}: {e}");
                     }
                 }
             }
@@ -96,10 +96,10 @@ impl Job {
                 match File::create(file) {
                     Ok(mut f) => {
                         f.write_all(buffer.as_bytes()).unwrap();
-                        let _ = write!(buffer, "{}", &format!("(saved to: {file})\n"));
+                        let _ = writeln!(buffer, "(saved to: {file})");
                     }
                     Err(e) => {
-                        let _ = write!(buffer, "{}", &format!("(unable to write to {file}: {e}"));
+                        let _ = write!(buffer, "(unable to write to {file}: {e}");
                     }
                 }
             }
@@ -144,11 +144,10 @@ impl JobLog {
     }
 
     pub fn job_wants_display(&self, job_id: JobId) -> bool {
-        if self.jobs[job_id].handler.is_some() {
-            self.jobs[job_id].handler.as_ref().unwrap().want_display()
-        } else {
-            false
-        }
+        self.jobs[job_id]
+            .handler
+            .as_ref()
+            .is_some_and(|handler| handler.want_display())
     }
 
     pub fn job_display(&mut self, job_id: JobId) -> String {

@@ -3,7 +3,6 @@ authors = ["Bennet Hattesen <bennet.hattesen@haw-hamburg.de>"]
 categories = ["command-line-utilities"]
 description = "A tool to interact with a shell via Slipmux"
 edition = "2024"
-homepage = "https://github.com/teufelchen1/jelly"
 keywords = ["slip", "serial", "coap", "shell"]
 
 license = "MIT OR Apache-2.0"
@@ -18,14 +17,17 @@ members = ["ratatui_widget_scrolling"]
 
 [lints.rust]
 unsafe_code = "forbid"
+unused_qualifications = "warn"
 [lints.clippy]
 pedantic = { level = "warn", priority = -1 }
 nursery = { level = "warn", priority = -1 }
+allow_attributes = "warn"
 let_underscore_untyped = "warn"
+redundant_type_annotations = "warn"
 str_to_string = "warn"
 
 cast_possible_truncation = "allow"
-option-if-let-else = "allow"
+option_if_let_else = "allow"
 single_match_else = "allow"
 
 [profile.release]

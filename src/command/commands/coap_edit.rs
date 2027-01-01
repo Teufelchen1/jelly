@@ -76,7 +76,7 @@ impl CoapEdit {
                 request
                     .source
                     .as_ref()
-                    .map_or_else(|| "(unknown source)", |s| s.as_str()),
+                    .map_or("(unknown source)", |s| s.as_str()),
                 response.header.code
             ));
         }
@@ -159,7 +159,7 @@ impl CoapEdit {
                 parsed.serialize()
             }
             DecoderFormat::Text => str::from_utf8(&working_state.payload)
-                .map(std::borrow::ToOwned::to_owned)
+                .map(ToOwned::to_owned)
                 .map_err(|e| format!("plain text needs to be UTF-8 encoded ({e})"))?,
             DecoderFormat::Other => hex::encode(&working_state.payload),
         };
@@ -236,7 +236,7 @@ impl CommandHandler for CoapEdit {
         request
     }
 
-    fn handle(&mut self, payload: &coap_lite::Packet) -> Option<coap_lite::CoapRequest<String>> {
+    fn handle(&mut self, payload: &coap_lite::Packet) -> Option<CoapRequest<String>> {
         let Self::RunningPut(state_if_successful, cmd_state) = core::mem::replace(
             self,
             Self::Error("bug: handle() returned without setting a new self".to_owned()),
