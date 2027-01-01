@@ -19,20 +19,6 @@ mod logs;
 mod tab_handling;
 mod user_input;
 
-#[derive(Clone, Copy)]
-pub struct SystemTime;
-
-impl SystemTime {
-    pub fn now() -> Self {
-        Self
-    }
-
-    #[allow(clippy::unused_self)]
-    pub fn into(self) -> chrono::prelude::DateTime<chrono::prelude::Utc> {
-        chrono::prelude::DateTime::from_timestamp_nanos(0)
-    }
-}
-
 struct AppTest {
     app: App,
     ui_state: UiState,

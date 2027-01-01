@@ -3,8 +3,6 @@ use std::fs::File;
 use std::io::Write as FileWrite;
 use std::time::SystemTime;
 
-use chrono::prelude::DateTime;
-use chrono::prelude::Utc;
 use coap_lite::CoapRequest;
 use coap_lite::Packet;
 use ratatui::widgets::Paragraph;
@@ -113,8 +111,15 @@ impl Job {
     }
 
     pub fn get_title(&self) -> String {
-        let dt: DateTime<Utc> = self.start_time.into();
-        format!("[{}] {}", dt.format("%H:%M:%S%.3f"), self.cli)
+        let dt: time::UtcDateTime = self.start_time.into();
+        let hour = dt.hour();
+        let minute = dt.minute();
+        let second = dt.second();
+        let millis = dt.millisecond();
+        format!(
+            "[{hour:02}:{minute:02}:{second:02}.{millis:03}] {}",
+            self.cli
+        )
     }
 
     pub fn paragraph(&self) -> (usize, Paragraph<'_>) {
