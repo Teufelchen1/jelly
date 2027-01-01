@@ -144,11 +144,10 @@ impl JobLog {
     }
 
     pub fn job_wants_display(&self, job_id: JobId) -> bool {
-        if self.jobs[job_id].handler.is_some() {
-            self.jobs[job_id].handler.as_ref().unwrap().want_display()
-        } else {
-            false
-        }
+        self.jobs[job_id]
+            .handler
+            .as_ref()
+            .is_some_and(|handler| handler.want_display())
     }
 
     pub fn job_display(&mut self, job_id: JobId) -> String {
