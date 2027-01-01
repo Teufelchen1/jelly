@@ -24,7 +24,7 @@ let_underscore_untyped = "warn"
 str_to_string = "warn"
 
 cast_possible_truncation = "allow"
-option-if-let-else = "allow"
+option_if_let_else = "allow"
 single_match_else = "allow"
 
 [profile.release]
