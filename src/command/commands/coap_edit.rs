@@ -76,7 +76,7 @@ impl CoapEdit {
                 request
                     .source
                     .as_ref()
-                    .map_or_else(|| "(unknown source)", |s| s.as_str()),
+                    .map_or("(unknown source)", |s| s.as_str()),
                 response.header.code
             ));
         }
