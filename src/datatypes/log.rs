@@ -1,14 +1,7 @@
 use std::ops::Deref;
 use std::ops::DerefMut;
 use std::slice;
-#[cfg(not(test))]
 use std::time::SystemTime;
-
-use chrono::prelude::DateTime;
-use chrono::prelude::Utc;
-
-#[cfg(test)]
-use crate::tests::SystemTime;
 
 pub struct LogEntry<T> {
     pub time: SystemTime,
@@ -16,15 +9,24 @@ pub struct LogEntry<T> {
 }
 
 impl<T> LogEntry<T> {
+    #[expect(clippy::allow_attributes)]
+    #[allow(clippy::missing_const_for_fn)]
     pub fn new(data: T) -> Self {
+        #[cfg(not(test))]
         let time = SystemTime::now();
+        #[cfg(test)]
+        let time = SystemTime::UNIX_EPOCH;
 
         Self { time, data }
     }
 
     pub fn get_timestamp(&self) -> String {
-        let dt: DateTime<Utc> = self.time.into();
-        format!("[{}]", dt.format("%H:%M:%S%.3f"))
+        let dt: time::UtcDateTime = self.time.into();
+        let hour = dt.hour();
+        let minute = dt.minute();
+        let second = dt.second();
+        let millis = dt.millisecond();
+        format!("[{hour:02}:{minute:02}:{second:02}.{millis:03}]")
     }
 }
 

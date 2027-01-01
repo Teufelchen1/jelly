@@ -7,7 +7,6 @@ name = "Jelly"
 version = "0.2.3"
 dependencies = [
  "cbor-edn",
- "chrono",
  "clap",
  "coap-lite",
  "coap-message 0.3.7",
@@ -23,6 +22,7 @@ dependencies = [
  "serialport",
  "slipmux",
  "terminal-colorsaurus",
+ "time",
  "tokio",
  "tun-rs",
 ]
